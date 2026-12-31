@@ -81,8 +81,8 @@
         "arm64-v8a",
         "x86_64"
       ],
-      "status": "not-bundled",
-      "sha256": null
+      "status": "bundled",
+      "sha256": "41e3733bab6c5cda6e6d883c7599635f2e05285572d6a7e68d8b3f95c5df2815"
     },
     {
       "id": "pcsx_rearmed_libretro",

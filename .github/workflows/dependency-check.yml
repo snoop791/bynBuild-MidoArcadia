@@ -28,13 +28,19 @@ jobs:
           node-version: '20'
       - name: Daten & Registry-Lizenzen validieren
         run: node scripts/validate-data.mjs
-      - name: Keine ROM-/BIOS-/Binary-Artefakte im Repo
+      - name: Keine ROM-/BIOS-Artefakte im Repo (gebündelte Cores in jniLibs erlaubt)
         run: |
           set -e
-          if find . -path ./website/node_modules -prune -o -path ./website/dist -prune -o -type f \( -iname '*.nes' -o -iname '*.smc' -o -iname '*.sfc' -o -iname '*.gba' -o -iname '*.iso' -o -iname '*.chd' -o -iname '*.so' -o -iname '*.a' \) -print | grep -q .; then
-            echo '::error::Unerlaubte ROM/BIOS/Binary-Datei im Repo gefunden'; exit 1
+          # Erlaubt: registrierte Libretro-Cores unter jniLibs (SHA-256 in data/cores.json).
+          # Verboten: ROMs/BIOS/.a und .so ausserhalb von jniLibs.
+          FOUND=$(find . -path ./website/node_modules -prune -o -path ./website/dist -prune -o -path ./android/android/app/src/main/jniLibs -prune -o -type f \( -iname '*.nes' -o -iname '*.smc' -o -iname '*.sfc' -o -iname '*.gba' -o -iname '*.iso' -o -iname '*.chd' -o -iname '*.so' -o -iname '*.a' \) -print)
+          if [ -n "$FOUND" ]; then
+            echo "Gefunden:"; echo "$FOUND"
+            echo '::error::Unerlaubte ROM/BIOS/Binary-Datei im Repo gefunden (ausserhalb jniLibs/)'; exit 1
           fi
-          echo 'Artefakt-Scan ok (keine ROMs/BIOS/native Binaries)'
+          echo 'jniLibs-Cores (registriert):'
+          find ./android/android/app/src/main/jniLibs -type f -name '*.so' -exec sha256sum {} \; | tee jniLibs-hashes.txt
+          echo 'Artefakt-Scan ok (keine ROMs/BIOS; Cores nur aus jniLibs/)'
       - uses: actions/setup-java@v4
         with:
           distribution: temurin

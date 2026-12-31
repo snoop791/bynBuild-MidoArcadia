@@ -17,7 +17,7 @@ class StorageService {
   /// Standard-Katalog: zentrale JSON-Datei im GitHub-Repo (in Einstellungen änderbar).
   /// Nach dem ersten Push OWNER/REPO anpassen (siehe CONFIGURATION.md).
   static const defaultCatalogUrl =
-      'https://raw.githubusercontent.com/snoop791/bynBuild-MidoGame/main/data/games.json';
+      'https://raw.githubusercontent.com/snoop791/bynBuild-MidoArcadia/main/data/games.json';
   static const defaultSiteBaseUrl = 'https://midoarcadia.example.com';
 
   Future<List<String>> _readList(String key) async {

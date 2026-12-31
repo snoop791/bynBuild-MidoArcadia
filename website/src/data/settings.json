@@ -8,14 +8,14 @@
     "cyber",
     "royal"
   ],
-  "catalogUrl": "https://raw.githubusercontent.com/snoop791/bynBuild-MidoGame/main/data/games.json",
+  "catalogUrl": "https://raw.githubusercontent.com/snoop791/bynBuild-MidoArcadia/main/data/games.json",
   "seo": {
     "title": "MidoArcadia — Pure Arcade Gaming",
     "description": "MidoArcadia: Arcade & Retro pur — HTML5-Arcade-Spiele im Browser spielen, Emulator-Zentrale, eigene ROMs lokal. DE · EN · AR",
     "keywords": "arcade, retro games, emulator, html5 arcade, midoarcadia"
   },
   "social": {
-    "github": "https://github.com/snoop791/bynBuild-MidoGame"
+    "github": "https://github.com/snoop791/bynBuild-MidoArcadia"
   },
   "ads": {
     "enabled": false,
