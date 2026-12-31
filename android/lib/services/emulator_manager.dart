@@ -257,11 +257,12 @@ class EmulatorManager {
     final m = await emulatorChannel.invokeMapMethod<dynamic, dynamic>(
       'ensureInstallLayout',
     );
-    if (m == null)
+    if (m == null) {
       throw PlatformException(
         code: 'IO_ERROR',
         message: 'Installationslayout nicht erstellt',
       );
+    }
     final base = m['base']?.toString() ?? '';
     if (base.isNotEmpty) {
       await StorageService.instance.setSetting('mgv.installBase', base);
@@ -413,11 +414,12 @@ class EmulatorManager {
         'dataBase64': base64Encode(bytes),
       },
     );
-    if (m == null)
+    if (m == null) {
       throw PlatformException(
         code: 'IO_ERROR',
         message: 'Keine Antwort der Native Bridge',
       );
+    }
     return SaveStateMeta.fromMap(m);
   }
 
@@ -448,11 +450,12 @@ class EmulatorManager {
       'emulatorId': emulatorId,
       'slot': slot,
     });
-    if (b64 == null)
+    if (b64 == null) {
       throw PlatformException(
         code: 'IO_ERROR',
         message: 'Spielstand nicht gefunden',
       );
+    }
     return base64Decode(b64);
   }
 }

@@ -45,6 +45,7 @@ class DownloadTask {
     'received': received,
     'total': total,
     'error': error,
+    'subdir': subdir,
   };
 }
 
@@ -79,23 +80,26 @@ class DownloadManager {
     String url,
     String fileName, {
     String? expectedSha256,
+    String subdir = 'downloads',
   }) async {
     final id = 'dl-${DateTime.now().millisecondsSinceEpoch}-${tasks.length}';
-    tasks.add(DownloadTask(id, url, fileName, expectedSha256));
+    tasks.add(DownloadTask(id, url, fileName, expectedSha256, subdir));
     _log('queued $fileName');
     _notify();
     unawaited(_process());
     return id;
   }
 
-  Future<Directory> _destDir() async {
+  Future<Directory> _destDir(String subdir) async {
     final prefs = await SharedPreferences.getInstance();
-    final base = prefs.getString('mgv.downloadDir') ?? '';
-    final dir = Directory(
-      base.isEmpty
-          ? '${Directory.systemTemp.path}/midoarcadia-downloads'
-          : base,
-    );
+    final installBase = prefs.getString('mgv.installBase') ?? '';
+    final Directory dir;
+    if (installBase.isNotEmpty) {
+      dir = Directory('$installBase/$subdir');
+    } else {
+      final docs = await getApplicationDocumentsDirectory();
+      dir = Directory('${docs.path}/mgv/$subdir');
+    }
     if (!await dir.exists()) await dir.create(recursive: true);
     return dir;
   }
@@ -172,8 +176,9 @@ class DownloadManager {
       int? totalFromRange;
       if (contentRange != null) {
         final parts = contentRange.split('/');
-        if (parts.length == 2 && parts[1] != '*')
+        if (parts.length == 2 && parts[1] != '*') {
           totalFromRange = int.tryParse(parts[1]);
+        }
       }
       task.total = totalFromRange ?? (resumeFrom + (resp.contentLength ?? 0));
       final sink = part.openWrite(
@@ -248,6 +253,7 @@ class DownloadManager {
               j['url']?.toString() ?? '',
               j['fileName']?.toString() ?? '',
               j['expectedSha256']?.toString(),
+              j['subdir']?.toString() ?? 'downloads',
             );
             t.status = j['status']?.toString() ?? OpStatus.queued;
             t.received = (j['received'] as num?)?.toInt() ?? 0;

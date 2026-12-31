@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:flutter/services.dart';
 
 import '../l10n/app_strings.dart';
 import '../models/arcade.dart';
@@ -55,9 +56,10 @@ class _EmulatorCenterScreenState extends State<EmulatorCenterScreen> {
       if (core != null) {
         _manualCores = await EmulatorManager.instance.listManualCores();
         _live = await EmulatorManager.instance.coreStatuses(_cores, _device);
-        if (mounted)
+        if (mounted) {
           ScaffoldMessenger.of(context)
               .showSnackBar(SnackBar(content: Text('${core.name} ✓')));
+        }
       }
     } catch (e) {
       _error = e.toString();
@@ -74,9 +76,10 @@ class _EmulatorCenterScreenState extends State<EmulatorCenterScreen> {
       final bios = await EmulatorManager.instance.pickBiosFile(system);
       if (bios != null) {
         _biosFiles = await EmulatorManager.instance.listBios();
-        if (mounted)
+        if (mounted) {
           ScaffoldMessenger.of(context)
               .showSnackBar(SnackBar(content: Text('${bios.name} ✓')));
+        }
       }
     } catch (e) {
       _error = e.toString();
@@ -94,7 +97,7 @@ class _EmulatorCenterScreenState extends State<EmulatorCenterScreen> {
     try {
       _cloudTaskId = await EmulatorManager.instance.downloadCloudRom(url);
       final task = DownloadManager.instance.taskById(_cloudTaskId!);
-      if (mounted)
+      if (mounted) {
         ScaffoldMessenger.of(context).showSnackBar(
           SnackBar(
             content: Text(
@@ -102,6 +105,7 @@ class _EmulatorCenterScreenState extends State<EmulatorCenterScreen> {
             ),
           ),
         );
+      }
     } catch (e) {
       _error = e.toString();
     }
@@ -122,9 +126,10 @@ class _EmulatorCenterScreenState extends State<EmulatorCenterScreen> {
         );
       }
     } catch (e) {
-      if (mounted)
+      if (mounted) {
         ScaffoldMessenger.of(context)
             .showSnackBar(SnackBar(content: Text(e.toString())));
+      }
     }
   }
 
@@ -180,7 +185,7 @@ class _EmulatorCenterScreenState extends State<EmulatorCenterScreen> {
 
   Chip _statusChip(String status) {
     final color = status == 'bundled' || status == OpStatus.success
-        ? Colors.emerald
+        ? const Color(0xFF10B981)
         : status == OpStatus.failed || status == 'incompatible'
         ? Colors.redAccent
         : Colors.amber;
@@ -314,6 +319,131 @@ class _EmulatorCenterScreenState extends State<EmulatorCenterScreen> {
               ),
             ),
           const SizedBox(height: 20),
+          Text(
+            '🧩 ${s.t('emuManualCores')}',
+            style: Theme.of(context).textTheme.titleLarge
+                ?.copyWith(fontWeight: FontWeight.w800),
+          ),
+          const SizedBox(height: 8),
+          FilledButton.icon(
+            onPressed: _busy ? null : _importCore,
+            icon: const Icon(Icons.memory),
+            label: Text(s.t('emuCoreImport')),
+          ),
+          const SizedBox(height: 8),
+          if (_manualCores.isEmpty)
+            Text(
+              '—',
+              style: TextStyle(
+                color: Theme.of(context).colorScheme.onSurfaceVariant,
+              ),
+            )
+          else
+            for (final c in _manualCores)
+              Card(
+                child: ListTile(
+                  leading: const Icon(Icons.memory),
+                  title: Text(c.name),
+                  subtitle: Text(
+                    '${(c.size / 1024).toStringAsFixed(0)} KB · ${c.sha256.substring(0, 12)}…',
+                  ),
+                ),
+              ),
+          const SizedBox(height: 20),
+          Text(
+            '🔑 ${s.t('emuBios')}',
+            style: Theme.of(context).textTheme.titleLarge
+                ?.copyWith(fontWeight: FontWeight.w800),
+          ),
+          const SizedBox(height: 8),
+          for (final b in _biosExpected) ...[
+            Card(
+              child: Padding(
+                padding: const EdgeInsets.all(12),
+                child: Column(
+                  crossAxisAlignment: CrossAxisAlignment.start,
+                  children: [
+                    Row(
+                      children: [
+                        Expanded(
+                          child: Text(
+                            b.system.toUpperCase(),
+                            style: const TextStyle(fontWeight: FontWeight.w800),
+                          ),
+                        ),
+                        TextButton.icon(
+                          onPressed: _busy ? null : () => _importBios(b.system),
+                          icon: const Icon(Icons.upload_file),
+                          label: Text(s.t('emuBiosImport')),
+                        ),
+                      ],
+                    ),
+                    Text(
+                      b.fileNames.join(' · '),
+                      style: TextStyle(
+                        fontSize: 12,
+                        color: Theme.of(context).colorScheme.onSurfaceVariant,
+                      ),
+                    ),
+                    for (final f in _biosFiles.where(
+                      (x) => x.system == b.system,
+                    ))
+                      Text(
+                        '✓ ${f.name}',
+                        style: const TextStyle(
+                          fontSize: 12,
+                          color: Color(0xFF10B981),
+                        ),
+                      ),
+                  ],
+                ),
+              ),
+            ),
+            const SizedBox(height: 8),
+          ],
+          const SizedBox(height: 12),
+          Text(
+            '☁️ ${s.t('emuCloud')}',
+            style: Theme.of(context).textTheme.titleLarge
+                ?.copyWith(fontWeight: FontWeight.w800),
+          ),
+          const SizedBox(height: 8),
+          TextField(
+            controller: _cloudController,
+            decoration: InputDecoration(
+              labelText: s.t('emuCloud'),
+              hintText: s.t('emuCloudHint'),
+              border: const OutlineInputBorder(),
+            ),
+            keyboardType: TextInputType.url,
+          ),
+          const SizedBox(height: 8),
+          FilledButton.icon(
+            onPressed: _busy ? null : _cloudDownload,
+            icon: const Icon(Icons.cloud_download),
+            label: Text(s.t('emuCloud')),
+          ),
+          if (_cloudTaskId != null)
+            for (final t in DownloadManager.instance.tasks.where(
+              (x) => x.id == _cloudTaskId,
+            ))
+              Padding(
+                padding: const EdgeInsets.only(top: 8),
+                child: Column(
+                  children: [
+                    LinearProgressIndicator(
+                      value: (t.total != null && t.total! > 0)
+                          ? t.received / t.total!
+                          : null,
+                    ),
+                    Text(
+                      '${t.fileName}: ${t.status} ${t.received}/${t.total ?? '?'}',
+                      style: const TextStyle(fontSize: 12),
+                    ),
+                  ],
+                ),
+              ),
+          const SizedBox(height: 20),
           Row(
             children: [
               Text(
@@ -350,6 +480,13 @@ class _EmulatorCenterScreenState extends State<EmulatorCenterScreen> {
                   subtitle: Text(
                     '${(r.size / 1024).toStringAsFixed(0)} KB · ${r.sha256.substring(0, 12)}…',
                   ),
+                  trailing: EmulatorManager.coreLibraryForRom(r.name) != null
+                      ? IconButton(
+                          icon: const Icon(Icons.play_circle_fill, size: 32),
+                          tooltip: s.t('emuPlayNative'),
+                          onPressed: () => _playRom(r),
+                        )
+                      : null,
                 ),
               ),
           const SizedBox(height: 12),
