@@ -1,0 +1,58 @@
+name: dependency-check
+
+on:
+  push:
+    paths:
+      - 'android/pubspec.yaml'
+      - 'website/package.json'
+      - 'data/*.json'
+      - '.github/workflows/dependency-check.yml'
+  pull_request:
+    paths:
+      - 'android/pubspec.yaml'
+      - 'website/package.json'
+      - 'data/*.json'
+      - '.github/workflows/dependency-check.yml'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  deps:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '20'
+      - name: Daten & Registry-Lizenzen validieren
+        run: node scripts/validate-data.mjs
+      - name: Keine ROM-/BIOS-/Binary-Artefakte im Repo
+        run: |
+          set -e
+          if find . -path ./website/node_modules -prune -o -path ./website/dist -prune -o -type f \( -iname '*.nes' -o -iname '*.smc' -o -iname '*.sfc' -o -iname '*.gba' -o -iname '*.iso' -o -iname '*.chd' -o -iname '*.so' -o -iname '*.a' \) -print | grep -q .; then
+            echo '::error::Unerlaubte ROM/BIOS/Binary-Datei im Repo gefunden'; exit 1
+          fi
+          echo 'Artefakt-Scan ok (keine ROMs/BIOS/native Binaries)'
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: '17'
+      - uses: subosito/flutter-action@v2
+        with:
+          channel: stable
+          flutter-version: '3.35.1'
+          cache: true
+      - name: Pub-Abhängigkeiten auflisten (Bericht)
+        working-directory: android
+        run: |
+          flutter pub get
+          flutter pub deps --style=compact | tee ../pub-deps.txt
+          flutter pub outdated || true
+      - name: Abhängigkeitsbericht als Artefakt
+        uses: actions/upload-artifact@v4
+        with:
+          name: dependency-report
+          path: pub-deps.txt
+          if-no-files-found: warn

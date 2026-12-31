@@ -1,0 +1,99 @@
+{
+  "schemaVersion": 1,
+  "updatedAt": "2026-12-31",
+  "items": [
+    {
+      "id": "html5-runtime",
+      "emulatorId": "html5-runtime",
+      "libraryFile": null,
+      "architectures": [
+        "web",
+        "arm64-v8a",
+        "armeabi-v7a",
+        "x86_64"
+      ],
+      "status": "bundled",
+      "sha256": null
+    },
+    {
+      "id": "emulatorjs-web",
+      "emulatorId": "emulatorjs",
+      "libraryFile": null,
+      "architectures": [
+        "web"
+      ],
+      "status": "runtime-cdn",
+      "sha256": null
+    },
+    {
+      "id": "nestopia_libretro",
+      "emulatorId": "nestopia-libretro",
+      "libraryFile": "libnestopia_libretro.so",
+      "architectures": [
+        "arm64-v8a",
+        "armeabi-v7a",
+        "x86_64"
+      ],
+      "status": "bundled",
+      "sha256": "53a919af3ce5978850a97d60c578f241e9cb10b873b5addd211034927ccd8c9e"
+    },
+    {
+      "id": "snes9x_libretro",
+      "emulatorId": "snes9x-libretro",
+      "libraryFile": "libsnes9x_libretro.so",
+      "architectures": [
+        "arm64-v8a",
+        "armeabi-v7a",
+        "x86_64"
+      ],
+      "status": "bundled",
+      "sha256": "59a0f4c1c5067467e6ef132a6764da2758f7687e05ee3c2d386cfbade99951c5"
+    },
+    {
+      "id": "mgba_libretro",
+      "emulatorId": "mgba-libretro",
+      "libraryFile": "libmgba_libretro.so",
+      "architectures": [
+        "arm64-v8a",
+        "armeabi-v7a",
+        "x86_64"
+      ],
+      "status": "bundled",
+      "sha256": "a1ff030b245016dea59a8cb56d56d7810491af07bc11a1b20ac4dce2908194be"
+    },
+    {
+      "id": "genesis_plus_gx_libretro",
+      "emulatorId": "genesis-plus-gx-libretro",
+      "libraryFile": "libgenesis_plus_gx_libretro.so",
+      "architectures": [
+        "arm64-v8a",
+        "armeabi-v7a",
+        "x86_64"
+      ],
+      "status": "bundled",
+      "sha256": "50eceafe6e8dbaac5f1d94110793173639ca31499e49062e3babf95ae92d858c"
+    },
+    {
+      "id": "mupen64plus_next_libretro",
+      "emulatorId": "mupen64plus-libretro",
+      "libraryFile": "libmupen64plus_next_gles3_libretro.so",
+      "architectures": [
+        "arm64-v8a",
+        "x86_64"
+      ],
+      "status": "not-bundled",
+      "sha256": null
+    },
+    {
+      "id": "pcsx_rearmed_libretro",
+      "emulatorId": "pcsx-rearmed-libretro",
+      "libraryFile": "libpcsx_rearmed_libretro.so",
+      "architectures": [
+        "arm64-v8a",
+        "x86_64"
+      ],
+      "status": "bundled",
+      "sha256": "ddd2c9ce07421b72f49da1c85d9f22f4502a55840a2d5643a8df91df4550a527"
+    }
+  ]
+}

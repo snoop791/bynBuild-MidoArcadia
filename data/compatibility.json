@@ -1,0 +1,119 @@
+{
+  "schemaVersion": 1,
+  "updatedAt": "2026-12-31",
+  "note": "Nur tatsächlich geprüfte Kombinationen als 'tested' führen. Keine Pauschalversprechen für ungetestete Geräte.",
+  "items": [
+    {
+      "system": "browser",
+      "emulatorId": "html5-runtime",
+      "architecture": "web",
+      "minAndroid": 0,
+      "status": "tested-web",
+      "note": "12 lokale Spiele werden statisch ausgeliefert; Website-Smoke-Test OK."
+    },
+    {
+      "system": "nes",
+      "emulatorId": "emulatorjs",
+      "architecture": "web",
+      "minAndroid": 0,
+      "status": "user-rom",
+      "note": "Läuft im Browser mit eigener Datei des Nutzers (EmulatorJS-Abhängigkeit)."
+    },
+    {
+      "system": "snes",
+      "emulatorId": "emulatorjs",
+      "architecture": "web",
+      "minAndroid": 0,
+      "status": "user-rom",
+      "note": "Wie oben."
+    },
+    {
+      "system": "gb",
+      "emulatorId": "emulatorjs",
+      "architecture": "web",
+      "minAndroid": 0,
+      "status": "user-rom",
+      "note": "Wie oben."
+    },
+    {
+      "system": "gba",
+      "emulatorId": "emulatorjs",
+      "architecture": "web",
+      "minAndroid": 0,
+      "status": "user-rom",
+      "note": "Wie oben."
+    },
+    {
+      "system": "genesis",
+      "emulatorId": "emulatorjs",
+      "architecture": "web",
+      "minAndroid": 0,
+      "status": "user-rom",
+      "note": "Wie oben."
+    },
+    {
+      "system": "n64",
+      "emulatorId": "emulatorjs",
+      "architecture": "web",
+      "minAndroid": 0,
+      "status": "untested-heavy",
+      "note": "Im Browser ressourcenintensiv; keine Testzusage."
+    },
+    {
+      "system": "psx",
+      "emulatorId": "emulatorjs",
+      "architecture": "web",
+      "minAndroid": 0,
+      "status": "untested-bios-required",
+      "note": "BIOS des Nutzers nötig; keine Testzusage."
+    },
+    {
+      "system": "nes",
+      "emulatorId": "nestopia-libretro",
+      "architecture": "arm64-v8a",
+      "minAndroid": 21,
+      "status": "bundled-pending-device-test",
+      "note": "Core gebündelt (arm64); Gerätetest ausstehend."
+    },
+    {
+      "system": "snes",
+      "emulatorId": "snes9x-libretro",
+      "architecture": "arm64-v8a",
+      "minAndroid": 21,
+      "status": "bundled-pending-device-test",
+      "note": "Core gebündelt (arm64); Gerätetest ausstehend."
+    },
+    {
+      "system": "gba",
+      "emulatorId": "mgba-libretro",
+      "architecture": "arm64-v8a",
+      "minAndroid": 21,
+      "status": "bundled-pending-device-test",
+      "note": "Core gebündelt (arm64); Gerätetest ausstehend."
+    },
+    {
+      "system": "genesis",
+      "emulatorId": "genesis-plus-gx-libretro",
+      "architecture": "arm64-v8a",
+      "minAndroid": 21,
+      "status": "bundled-pending-device-test",
+      "note": "Core gebündelt (arm64); Gerätetest ausstehend."
+    },
+    {
+      "system": "n64",
+      "emulatorId": "mupen64plus-libretro",
+      "architecture": "arm64-v8a",
+      "minAndroid": 24,
+      "status": "bundled-pending-device-test",
+      "note": "Core gebündelt (arm64); Gerätetest ausstehend."
+    },
+    {
+      "system": "psx",
+      "emulatorId": "pcsx-rearmed-libretro",
+      "architecture": "arm64-v8a",
+      "minAndroid": 24,
+      "status": "bundled-pending-device-test",
+      "note": "Core gebündelt (arm64); Gerätetest ausstehend."
+    }
+  ]
+}

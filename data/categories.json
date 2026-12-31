@@ -1,0 +1,44 @@
+[
+  {
+    "slug": "arcade",
+    "name": {
+      "de": "Arcade",
+      "en": "Arcade",
+      "ar": "آركيد"
+    },
+    "icon": "🕹️",
+    "description": {
+      "de": "Reines Arcade-Gameplay: Klassiker & HTML5-Arcade.",
+      "en": "Pure arcade gameplay: classics & HTML5 arcade.",
+      "ar": "لعب آركيد خالص: كلاسيكيات وHTML5."
+    }
+  },
+  {
+    "slug": "retro",
+    "name": {
+      "de": "Retro",
+      "en": "Retro",
+      "ar": "ريترو"
+    },
+    "icon": "👾",
+    "description": {
+      "de": "Konsolen- & Handheld-Klassiker (eigene Dateien).",
+      "en": "Console & handheld classics (your own files).",
+      "ar": "كلاسيكيات الأجهزة (ملفاتك الخاصة)."
+    }
+  },
+  {
+    "slug": "homebrew",
+    "name": {
+      "de": "Homebrew",
+      "en": "Homebrew",
+      "ar": "هومبريو"
+    },
+    "icon": "🏠",
+    "description": {
+      "de": "Freie Community- & Open-Source-Arcade-Spiele.",
+      "en": "Free community & open-source arcade games.",
+      "ar": "ألعاب آركيد مجانية من المجتمع."
+    }
+  }
+]

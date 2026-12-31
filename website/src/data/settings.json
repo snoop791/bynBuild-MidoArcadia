@@ -1,0 +1,77 @@
+{
+  "siteName": "MidoArcadia",
+  "tagline": "Arcade. Retro. Pure Play.",
+  "defaultLanguage": "de",
+  "theme": "midnight",
+  "themesAvailable": [
+    "midnight",
+    "cyber",
+    "royal"
+  ],
+  "catalogUrl": "https://raw.githubusercontent.com/snoop791/bynBuild-MidoGame/main/data/games.json",
+  "seo": {
+    "title": "MidoArcadia — Pure Arcade Gaming",
+    "description": "MidoArcadia: Arcade & Retro pur — HTML5-Arcade-Spiele im Browser spielen, Emulator-Zentrale, eigene ROMs lokal. DE · EN · AR",
+    "keywords": "arcade, retro games, emulator, html5 arcade, midoarcadia"
+  },
+  "social": {
+    "github": "https://github.com/snoop791/bynBuild-MidoGame"
+  },
+  "ads": {
+    "enabled": false,
+    "provider": "custom",
+    "slots": [
+      {
+        "id": "header",
+        "position": "header",
+        "enabled": false,
+        "code": "",
+        "devices": [
+          "desktop",
+          "mobile"
+        ]
+      },
+      {
+        "id": "infeed",
+        "position": "infeed",
+        "enabled": false,
+        "code": "",
+        "devices": [
+          "desktop",
+          "mobile"
+        ]
+      },
+      {
+        "id": "sidebar",
+        "position": "sidebar",
+        "enabled": false,
+        "code": "",
+        "devices": [
+          "desktop"
+        ]
+      },
+      {
+        "id": "footer",
+        "position": "footer",
+        "enabled": false,
+        "code": "",
+        "devices": [
+          "desktop",
+          "mobile"
+        ]
+      }
+    ]
+  },
+  "maintenance": false,
+  "footerText": {
+    "de": "© 2026 MidoArcadia. Alle Rechte vorbehalten.",
+    "en": "© 2026 MidoArcadia. All rights reserved.",
+    "ar": "© 2026 MidoArcadia. جميع الحقوق محفوظة."
+  },
+  "catalogVersion": 1,
+  "arcade": {
+    "nativeCoresBundled": false,
+    "webRomPlayer": true,
+    "note": "Native Cores werden nur per App-Update gebuendelt (kein Nachladen)."
+  }
+}

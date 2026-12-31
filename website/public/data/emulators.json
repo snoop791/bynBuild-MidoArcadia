@@ -1,0 +1,306 @@
+{
+  "schemaVersion": 1,
+  "updatedAt": "2026-12-31",
+  "items": [
+    {
+      "id": "html5-runtime",
+      "name": "HTML5 Runtime (WebView/Iframe)",
+      "kind": "browser",
+      "version": "1.0 (projekt-eigen)",
+      "developer": "MidoArcadia",
+      "source": "Dieses Repository (website/public/games-local/)",
+      "license": "MIT (Projektlizenz)",
+      "sourceUrl": "",
+      "systems": [
+        "browser"
+      ],
+      "romFormats": [],
+      "architectures": [
+        "web",
+        "arm64-v8a",
+        "armeabi-v7a",
+        "x86_64"
+      ],
+      "minAndroid": 21,
+      "dependencies": [],
+      "integrity": "Lokale Dateien, Buildprüfung via CI",
+      "installStatus": "bundled",
+      "compatibilityStatus": "tested-web",
+      "commercialUse": true,
+      "notes": "12 eigene Spiele + freigegebene HTML5-Titel. Keine Emulation."
+    },
+    {
+      "id": "emulatorjs",
+      "name": "EmulatorJS (Libretro in WebAssembly)",
+      "kind": "web-libretro",
+      "version": "4.x (CDN, cdn.emulatorjs.org)",
+      "developer": "EmulatorJS-Community",
+      "source": "https://emulatorjs.org (CDN: cdn.emulatorjs.org)",
+      "license": "GPL-3.0 (laut Projekt — vor kommerzieller Nutzung prüfen)",
+      "sourceUrl": "https://emulatorjs.org",
+      "systems": [
+        "nes",
+        "snes",
+        "gb",
+        "gba",
+        "genesis",
+        "n64",
+        "psx",
+        "arcade"
+      ],
+      "romFormats": [
+        "nes",
+        "smc",
+        "sfc",
+        "gb",
+        "gbc",
+        "gba",
+        "md",
+        "gen",
+        "n64",
+        "z64",
+        "iso",
+        "bin",
+        "zip"
+      ],
+      "architectures": [
+        "web"
+      ],
+      "minAndroid": 0,
+      "dependencies": [
+        "CDN-Zugriff beim Start (EmulatorJS-Data)"
+      ],
+      "integrity": "Nur offizielle CDN-URL des Projekts; ROM-Dateien bleiben lokal im Browser des Nutzers",
+      "installStatus": "runtime-cdn",
+      "compatibilityStatus": "web-user-rom",
+      "commercialUse": false,
+      "notes": "Nutzer spielt ausschließlich eigene/freigegebene Dateien. Keine ROMs oder BIOS im Projekt. Kommerzielle Nutzung nur nach Lizenzprüfung (siehe docs/LICENSES_EMULATORS.md)."
+    },
+    {
+      "id": "nestopia-libretro",
+      "name": "Nestopia Core (Libretro)",
+      "kind": "native-libretro",
+      "version": "registriert (Binary nicht gebündelt)",
+      "developer": "Nestopia-Projekt / Libretro",
+      "source": "https://github.com/libretro/nestopia",
+      "license": "GPL-3.0",
+      "sourceUrl": "https://github.com/libretro/nestopia",
+      "systems": [
+        "nes"
+      ],
+      "romFormats": [
+        "nes",
+        "zip"
+      ],
+      "architectures": [
+        "arm64-v8a",
+        "armeabi-v7a",
+        "x86_64"
+      ],
+      "minAndroid": 21,
+      "dependencies": [
+        "Libretro-Frontend (Kotlin/JNI)"
+      ],
+      "integrity": "Vor Bündelung: Signatur/Hash des offiziellen Buildbot-Artefakts prüfen",
+      "installStatus": "bundled-native",
+      "compatibilityStatus": "bundled-pending-device-test",
+      "commercialUse": true,
+      "notes": "Core-Binary (arm64-v8a, offizieller Libretro-Buildbot, SHA-256 in cores.json) in der APK gebündelt. Frontend: mgvretro."
+    },
+    {
+      "id": "snes9x-libretro",
+      "name": "Snes9x Core (Libretro)",
+      "kind": "native-libretro",
+      "version": "registriert (Binary nicht gebündelt)",
+      "developer": "Snes9x-Projekt / Libretro",
+      "source": "https://github.com/libretro/snes9x",
+      "license": "GPL-3.0 (Core); Snes9x-Lizenzbedingungen beachten",
+      "sourceUrl": "https://github.com/libretro/snes9x",
+      "systems": [
+        "snes"
+      ],
+      "romFormats": [
+        "smc",
+        "sfc",
+        "zip"
+      ],
+      "architectures": [
+        "arm64-v8a",
+        "armeabi-v7a",
+        "x86_64"
+      ],
+      "minAndroid": 21,
+      "dependencies": [
+        "Libretro-Frontend (Kotlin/JNI)"
+      ],
+      "integrity": "Vor Bündelung Hash/Signatur prüfen",
+      "installStatus": "bundled-native",
+      "compatibilityStatus": "bundled-pending-device-test",
+      "commercialUse": true,
+      "notes": "Core-Binary (arm64-v8a, offizieller Libretro-Buildbot, SHA-256 in cores.json) in der APK gebündelt. Frontend: mgvretro."
+    },
+    {
+      "id": "mgba-libretro",
+      "name": "mGBA Core (Libretro)",
+      "kind": "native-libretro",
+      "version": "registriert (Binary nicht gebündelt)",
+      "developer": "mGBA-Projekt / Libretro",
+      "source": "https://github.com/libretro/mgba",
+      "license": "MPL-2.0",
+      "sourceUrl": "https://github.com/mgba-emu/mgba",
+      "systems": [
+        "gb",
+        "gba"
+      ],
+      "romFormats": [
+        "gb",
+        "gbc",
+        "gba",
+        "zip"
+      ],
+      "architectures": [
+        "arm64-v8a",
+        "armeabi-v7a",
+        "x86_64"
+      ],
+      "minAndroid": 21,
+      "dependencies": [
+        "Libretro-Frontend (Kotlin/JNI)"
+      ],
+      "integrity": "Vor Bündelung Hash/Signatur prüfen",
+      "installStatus": "bundled-native",
+      "compatibilityStatus": "bundled-pending-device-test",
+      "commercialUse": true,
+      "notes": "Core-Binary (arm64-v8a, offizieller Libretro-Buildbot, SHA-256 in cores.json) in der APK gebündelt. Frontend: mgvretro."
+    },
+    {
+      "id": "genesis-plus-gx-libretro",
+      "name": "Genesis Plus GX (Libretro)",
+      "kind": "native-libretro",
+      "version": "registriert (Binary nicht gebündelt)",
+      "developer": "Genesis Plus GX / Libretro",
+      "source": "https://github.com/libretro/Genesis-Plus-GX",
+      "license": "GPL-2.0",
+      "sourceUrl": "https://github.com/libretro/Genesis-Plus-GX",
+      "systems": [
+        "genesis"
+      ],
+      "romFormats": [
+        "md",
+        "gen",
+        "zip"
+      ],
+      "architectures": [
+        "arm64-v8a",
+        "armeabi-v7a",
+        "x86_64"
+      ],
+      "minAndroid": 21,
+      "dependencies": [
+        "Libretro-Frontend (Kotlin/JNI)"
+      ],
+      "integrity": "Vor Bündelung Hash/Signatur prüfen",
+      "installStatus": "bundled-native",
+      "compatibilityStatus": "bundled-pending-device-test",
+      "commercialUse": true,
+      "notes": "Core-Binary (arm64-v8a, offizieller Libretro-Buildbot, SHA-256 in cores.json) in der APK gebündelt. Frontend: mgvretro."
+    },
+    {
+      "id": "mupen64plus-libretro",
+      "name": "Mupen64Plus-Next (Libretro)",
+      "kind": "native-libretro",
+      "version": "registriert (Binary nicht gebündelt)",
+      "developer": "Mupen64Plus / Libretro",
+      "source": "https://github.com/libretro/mupen64plus-libretro-nx",
+      "license": "GPL-3.0 (Core-abhängig)",
+      "sourceUrl": "https://github.com/libretro/mupen64plus-libretro-nx",
+      "systems": [
+        "n64"
+      ],
+      "romFormats": [
+        "n64",
+        "z64",
+        "zip"
+      ],
+      "architectures": [
+        "arm64-v8a",
+        "x86_64"
+      ],
+      "minAndroid": 24,
+      "dependencies": [
+        "Libretro-Frontend (Kotlin/JNI)",
+        "Leistungsstarkes Gerät empfohlen"
+      ],
+      "integrity": "Vor Bündelung Hash/Signatur prüfen",
+      "installStatus": "bundled-native",
+      "compatibilityStatus": "bundled-pending-device-test",
+      "commercialUse": true,
+      "notes": "Core-Binary (arm64-v8a, offizieller Libretro-Buildbot, SHA-256 in cores.json) in der APK gebündelt. Frontend: mgvretro."
+    },
+    {
+      "id": "pcsx-rearmed-libretro",
+      "name": "PCSX ReARMed (Libretro)",
+      "kind": "native-libretro",
+      "version": "registriert (Binary nicht gebündelt)",
+      "developer": "PCSX-ReARMed-Projekt / Libretro",
+      "source": "https://github.com/libretro/pcsx_rearmed",
+      "license": "GPL-2.0",
+      "sourceUrl": "https://github.com/libretro/pcsx_rearmed",
+      "systems": [
+        "psx"
+      ],
+      "romFormats": [
+        "iso",
+        "bin",
+        "chd",
+        "pbp"
+      ],
+      "architectures": [
+        "arm64-v8a",
+        "x86_64"
+      ],
+      "minAndroid": 24,
+      "dependencies": [
+        "Libretro-Frontend (Kotlin/JNI)",
+        "PS1-BIOS durch Nutzer (rechtmäßig beschafft)"
+      ],
+      "integrity": "Vor Bündelung Hash/Signatur prüfen; keine BIOS-Auslieferung",
+      "installStatus": "bundled-native",
+      "compatibilityStatus": "bundled-pending-device-test",
+      "commercialUse": true,
+      "notes": "Core-Binary (arm64-v8a, offizieller Buildbot) gebündelt. PS1-BIOS muss der Nutzer selbst einbinden (keine Auslieferung)."
+    },
+    {
+      "id": "libretro-multi",
+      "name": "Libretro Multi-Core-Registry (MAME/FBNeo u. a.)",
+      "kind": "native-libretro",
+      "version": "registriert (Binaries nicht gebündelt)",
+      "developer": "Libretro-Organisation",
+      "source": "https://github.com/libretro/",
+      "license": "je Core unterschiedlich (siehe Einzellizenz)",
+      "sourceUrl": "https://github.com/libretro/",
+      "systems": [
+        "arcade",
+        "homecomputers"
+      ],
+      "romFormats": [
+        "zip",
+        "7z"
+      ],
+      "architectures": [
+        "arm64-v8a",
+        "x86_64"
+      ],
+      "minAndroid": 24,
+      "dependencies": [
+        "Libretro-Frontend (Kotlin/JNI)",
+        "Je Core eigene Lizenzprüfung"
+      ],
+      "integrity": "Vor Bündelung Hash/Signatur prüfen",
+      "installStatus": "registry-only",
+      "compatibilityStatus": "blocked-native-frontend",
+      "commercialUse": false,
+      "notes": "FBNeo ist für kommerzielle/ad-finanzierte Nutzung nicht zugelassen (eigene Lizenz) — wird für diese Plattform NICHT gebündelt, solange keine Genehmigung vorliegt. MAME-Cores sind GPL, ROMs fremder Arcade-Titel werden nicht verteilt."
+    }
+  ]
+}

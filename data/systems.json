@@ -1,0 +1,249 @@
+{
+  "schemaVersion": 1,
+  "updatedAt": "2026-12-31",
+  "items": [
+    {
+      "id": "arcade",
+      "name": {
+        "de": "Arcade",
+        "en": "Arcade",
+        "ar": "آركيد"
+      },
+      "category": "arcade",
+      "description": {
+        "de": "Klassische Arcade-Systeme (MAME-/FBNeo-kompatibel, nur mit freigegebenen Homebrew-/Open-Source-Titeln).",
+        "en": "Classic arcade systems (MAME/FBNeo-compatible, homebrew/open-source titles only).",
+        "ar": "أنظمة آركيد كلاسيكية (متوافقة مع MAME/FBNeo، عناوين هومبريو ومفتوحة المصدر فقط)."
+      },
+      "emulatorIds": [
+        "libretro-multi",
+        "emulatorjs"
+      ],
+      "romFormats": [
+        "zip",
+        "7z"
+      ],
+      "biosRequired": false,
+      "status": "registry"
+    },
+    {
+      "id": "nes",
+      "name": {
+        "de": "Nintendo Entertainment System (NES)",
+        "en": "Nintendo Entertainment System (NES)",
+        "ar": "نظام نينتندو الترفيهي"
+      },
+      "category": "home-console",
+      "description": {
+        "de": "8-Bit-Heimkonsole.",
+        "en": "8-bit home console.",
+        "ar": "جهاز منزلي 8-بت."
+      },
+      "emulatorIds": [
+        "nestopia-libretro",
+        "emulatorjs"
+      ],
+      "romFormats": [
+        "nes",
+        "zip"
+      ],
+      "biosRequired": false,
+      "status": "web-playable-user-rom"
+    },
+    {
+      "id": "snes",
+      "name": {
+        "de": "Super Nintendo (SNES)",
+        "en": "Super Nintendo (SNES)",
+        "ar": "سوبر نينتندو"
+      },
+      "category": "home-console",
+      "description": {
+        "de": "16-Bit-Heimkonsole.",
+        "en": "16-bit home console.",
+        "ar": "جهاز منزلي 16-بت."
+      },
+      "emulatorIds": [
+        "snes9x-libretro",
+        "emulatorjs"
+      ],
+      "romFormats": [
+        "smc",
+        "sfc",
+        "zip"
+      ],
+      "biosRequired": false,
+      "status": "web-playable-user-rom"
+    },
+    {
+      "id": "gb",
+      "name": {
+        "de": "Game Boy / Game Boy Color",
+        "en": "Game Boy / Game Boy Color",
+        "ar": "غيم بوي"
+      },
+      "category": "handheld",
+      "description": {
+        "de": "Klassische Handhelds.",
+        "en": "Classic handhelds.",
+        "ar": "أجهزة محمولة كلاسيكية."
+      },
+      "emulatorIds": [
+        "mgba-libretro",
+        "emulatorjs"
+      ],
+      "romFormats": [
+        "gb",
+        "gbc",
+        "zip"
+      ],
+      "biosRequired": false,
+      "status": "web-playable-user-rom"
+    },
+    {
+      "id": "gba",
+      "name": {
+        "de": "Game Boy Advance",
+        "en": "Game Boy Advance",
+        "ar": "غيم بوي أدفانس"
+      },
+      "category": "handheld",
+      "description": {
+        "de": "32-Bit-Handheld.",
+        "en": "32-bit handheld.",
+        "ar": "جهاز محمول 32-بت."
+      },
+      "emulatorIds": [
+        "mgba-libretro",
+        "emulatorjs"
+      ],
+      "romFormats": [
+        "gba",
+        "zip"
+      ],
+      "biosRequired": false,
+      "status": "web-playable-user-rom"
+    },
+    {
+      "id": "genesis",
+      "name": {
+        "de": "Sega Genesis / Mega Drive",
+        "en": "Sega Genesis / Mega Drive",
+        "ar": "سيغا جينيسيس"
+      },
+      "category": "home-console",
+      "description": {
+        "de": "16-Bit-Heimkonsole von Sega.",
+        "en": "Sega 16-bit home console.",
+        "ar": "جهاز سيغا 16-بت."
+      },
+      "emulatorIds": [
+        "genesis-plus-gx-libretro",
+        "emulatorjs"
+      ],
+      "romFormats": [
+        "md",
+        "gen",
+        "zip"
+      ],
+      "biosRequired": false,
+      "status": "web-playable-user-rom"
+    },
+    {
+      "id": "n64",
+      "name": {
+        "de": "Nintendo 64",
+        "en": "Nintendo 64",
+        "ar": "نينتندو 64"
+      },
+      "category": "home-console",
+      "description": {
+        "de": "3D-Heimkonsole (64-Bit). Anzeige nur mit eigener Datei.",
+        "en": "3D home console (64-bit). Own file required.",
+        "ar": "جهاز ثلاثي الأبعاد 64-بت. يلزم ملفك الخاص."
+      },
+      "emulatorIds": [
+        "mupen64plus-libretro",
+        "emulatorjs"
+      ],
+      "romFormats": [
+        "n64",
+        "z64",
+        "zip"
+      ],
+      "biosRequired": false,
+      "status": "registry"
+    },
+    {
+      "id": "psx",
+      "name": {
+        "de": "PlayStation (PS1)",
+        "en": "PlayStation (PS1)",
+        "ar": "بلايستيشن 1"
+      },
+      "category": "home-console",
+      "description": {
+        "de": "32-Bit-CD-Konsole. BIOS-Datei wird benötigt (vom Nutzer selbst bereitzustellen).",
+        "en": "32-bit CD console. BIOS file required (user-provided).",
+        "ar": "جهاز أقراص 32-بت. يلزم ملف BIOS (من المستخدم)."
+      },
+      "emulatorIds": [
+        "pcsx-rearmed-libretro",
+        "emulatorjs"
+      ],
+      "romFormats": [
+        "iso",
+        "bin",
+        "chd",
+        "pbp"
+      ],
+      "biosRequired": true,
+      "status": "registry"
+    },
+    {
+      "id": "homecomputers",
+      "name": {
+        "de": "Heimcomputer (8/16-Bit, DOS)",
+        "en": "Home computers (8/16-bit, DOS)",
+        "ar": "حواسيب منزلية"
+      },
+      "category": "home-computer",
+      "description": {
+        "de": "C64, ZX Spectrum, Amiga, DOS u. a. — nur mit freigegebenen Titeln.",
+        "en": "C64, ZX Spectrum, Amiga, DOS etc. — cleared titles only.",
+        "ar": "كومودور 64 وغيرها — عناوين مرخصة فقط."
+      },
+      "emulatorIds": [
+        "libretro-multi"
+      ],
+      "romFormats": [
+        "d64",
+        "tap",
+        "adf",
+        "zip"
+      ],
+      "biosRequired": false,
+      "status": "registry"
+    },
+    {
+      "id": "browser",
+      "name": {
+        "de": "HTML5-Arcade (Browser)",
+        "en": "HTML5 Arcade (Browser)",
+        "ar": "آركيد HTML5 (المتصفح)"
+      },
+      "category": "browser",
+      "description": {
+        "de": "HTML5/JavaScript-Spiele ohne Emulator (Website + Android-WebView).",
+        "en": "HTML5/JavaScript games without emulator (website + Android WebView).",
+        "ar": "ألعاب HTML5 بدون محاكي."
+      },
+      "emulatorIds": [
+        "html5-runtime"
+      ],
+      "romFormats": [],
+      "biosRequired": false,
+      "status": "bundled"
+    }
+  ]
+}

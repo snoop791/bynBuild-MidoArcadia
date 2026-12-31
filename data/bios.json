@@ -1,0 +1,22 @@
+{
+  "schemaVersion": 1,
+  "updatedAt": "2026-12-31",
+  "note": "Nur Dateinamen, keine BIOS-Dateien. Jede BIOS-Datei muss vom Nutzer selbst rechtmäßig beschafft und manuell importiert werden.",
+  "items": [
+    { "system": "psx", "files": [
+      { "fileName": "scph1001.bin", "required": true, "note": { "de": "PS1-BIOS (NTSC). Alternativ scph7001.bin / scph5501.bin je nach Core.", "en": "PS1 BIOS (NTSC). Alternatives per core.", "ar": "BIOS بلايستيشن 1." } }
+    ]},
+    { "system": "gb", "files": [
+      { "fileName": "dmg_boot.bin", "required": false, "note": { "de": "Optional (Boot-Logo). Ohne Datei nutzt der Core eine HLE-Alternative oder überspringt.", "en": "Optional boot ROM.", "ar": "اختياري." } }
+    ]},
+    { "system": "gba", "files": [
+      { "fileName": "gba_bios.bin", "required": false, "note": { "de": "Optional. Viele Spiele laufen ohne BIOS (HLE).", "en": "Optional; many games run without it.", "ar": "اختياري." } }
+    ]},
+    { "system": "genesis", "files": [
+      { "fileName": "bios_CD_U.bin", "required": false, "note": { "de": "Nur für Sega-CD-Titel nötig (optional).", "en": "Only for Sega CD titles.", "ar": "لعناوين سيغا سي دي فقط." } }
+    ]},
+    { "system": "arcade", "files": [
+      { "fileName": "neogeo.zip (BIOS-Set)", "required": false, "note": { "de": "Neo-Geo-BIOS als ZIP-Set im ROM-Ordner ablegen, falls der Titel es verlangt. Keine BIOS-Auslieferung durch die App.", "en": "Neo Geo BIOS zip in the ROM folder if a title requires it. The app ships no BIOS.", "ar": "ملف BIOS في مجلد الألعاب عند الحاجة. التطبيق لا يوزّع BIOS." } }
+    ]}
+  ]
+}
