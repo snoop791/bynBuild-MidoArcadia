@@ -45,21 +45,21 @@ class RetroPlayerActivity : Activity(), SurfaceHolder.Callback {
         const val BTN_R = 11
     }
 
-    @External fun nativeLoadCore(path: String): String
-    @External fun nativeLoadGame(path: String): String
-    @External fun nativeAttachSurface(surface: android.view.Surface)
-    @External fun nativeDetachSurface()
-    @External fun nativeRunFrame()
-    @External fun nativeSetButtons(mask: Int)
-    @External fun nativeSetAnalog(index: Int, value: Int)
-    @External fun nativePumpAudio(out: ShortArray, maxFrames: Int): Int
-    @External fun nativeSaveState(path: String): Boolean
-    @External fun nativeLoadState(path: String): Boolean
-    @External fun nativeSaveSram(path: String): Boolean
-    @External fun nativeLoadSram(path: String): Boolean
-    @External fun nativeSampleRate(): Double
-    @External fun nativeFps(): Double
-    @External fun nativeUnload()
+    external fun nativeLoadCore(path: String): String
+    external fun nativeLoadGame(path: String): String
+    external fun nativeAttachSurface(surface: android.view.Surface)
+    external fun nativeDetachSurface()
+    external fun nativeRunFrame()
+    external fun nativeSetButtons(mask: Int)
+    external fun nativeSetAnalog(index: Int, value: Int)
+    external fun nativePumpAudio(out: ShortArray, maxFrames: Int): Int
+    external fun nativeSaveState(path: String): Boolean
+    external fun nativeLoadState(path: String): Boolean
+    external fun nativeSaveSram(path: String): Boolean
+    external fun nativeLoadSram(path: String): Boolean
+    external fun nativeSampleRate(): Double
+    external fun nativeFps(): Double
+    external fun nativeUnload()
 
     private var surfaceView: SurfaceView? = null
     private var running = false

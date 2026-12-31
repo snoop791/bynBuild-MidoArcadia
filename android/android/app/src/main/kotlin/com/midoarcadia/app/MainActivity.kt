@@ -29,19 +29,31 @@ class MainActivity : FlutterActivity() {
 
     private val channelName = "midoarcadia/emulator"
     private var pickResult: MethodChannel.Result? = null
-    private val pickLauncher = registerForActivityResult(
-        androidx.activity.result.contract.ActivityResultContracts.StartActivityForResult()
-    ) { result ->
-        val cb = pickResult ?: return@registerForActivityResult
-        pickResult = null
-        if (result.resultCode != Activity.RESULT_OK) {
-            cb.success(null)
-            return@registerForActivityResult
+
+    companion object {
+        private const val REQ_PICK_ROM = 1001
+        private const val REQ_PICK_GENERIC = 1002
+    }
+
+    override fun onActivityResult(requestCode: Int, resultCode: Int, data: Intent?) {
+        super.onActivityResult(requestCode, resultCode, data)
+        when (requestCode) {
+            REQ_PICK_ROM -> handleRomPick(resultCode, data)
+            REQ_PICK_GENERIC -> handleGenericPick(resultCode, data)
         }
-        val uri: Uri? = result.data?.data
+    }
+
+    private fun handleRomPick(resultCode: Int, data: Intent?) {
+        val cb = pickResult ?: return
+        pickResult = null
+        if (resultCode != Activity.RESULT_OK) {
+            cb.success(null)
+            return
+        }
+        val uri: Uri? = data?.data
         if (uri == null) {
             cb.success(null)
-            return@registerForActivityResult
+            return
         }
         Thread {
             try {
@@ -140,7 +152,7 @@ class MainActivity : FlutterActivity() {
             val archs = (core["architectures"] as? List<*>)?.map { it.toString() } ?: emptyList()
             val status: String = when {
                 lib.isNullOrEmpty() -> "bundled"
-                File(nativeLibraryDir, lib).exists() || File(bundledDir, lib).exists() -> "bundled"
+                File(applicationInfo.nativeLibraryDir, lib).exists() || File(bundledDir, lib).exists() -> "bundled"
                 archs.isNotEmpty() && !archs.contains(primaryAbi) -> "incompatible"
                 else -> "not-bundled"
             }
@@ -163,7 +175,7 @@ class MainActivity : FlutterActivity() {
             type = "*/*"
         }
         try {
-            pickLauncher.launch(intent)
+            startActivityForResult(intent, REQ_PICK_ROM)
         } catch (e: Exception) {
             pickResult = null
             result.error("UNSUPPORTED", "Kein Dateiauswahl-Dialog verfügbar: ${e.message}", null)
@@ -364,14 +376,12 @@ class MainActivity : FlutterActivity() {
     private var genericResult: MethodChannel.Result? = null
     private var genericKind: String = ""
     private var genericSystem: String = ""
-    private val genericLauncher = registerForActivityResult(
-        androidx.activity.result.contract.ActivityResultContracts.StartActivityForResult()
-    ) { result ->
-        val cb = genericResult ?: return@registerForActivityResult
+    private fun handleGenericPick(resultCode: Int, data: Intent?) {
+        val cb = genericResult ?: return
         genericResult = null
-        if (result.resultCode != Activity.RESULT_OK) { cb.success(null); return@registerForActivityResult }
-        val uri: Uri? = result.data?.data
-        if (uri == null) { cb.success(null); return@registerForActivityResult }
+        if (resultCode != Activity.RESULT_OK) { cb.success(null); return }
+        val uri: Uri? = data?.data
+        if (uri == null) { cb.success(null); return }
         val kind = genericKind
         val system = genericSystem
         Thread {
@@ -412,7 +422,7 @@ class MainActivity : FlutterActivity() {
             type = "*/*"
         }
         try {
-            genericLauncher.launch(intent)
+            startActivityForResult(intent, REQ_PICK_GENERIC)
         } catch (e: Exception) {
             genericResult = null
             result.error("UNSUPPORTED", "Kein Dateiauswahl-Dialog: ${e.message}", null)
@@ -497,7 +507,7 @@ class MainActivity : FlutterActivity() {
             result.error("INVALID_ARGUMENT", "coreLibraryFile fehlt", null); return
         }
         val manual = File(File(installBase(), "cores"), libraryFile)
-        val bundled = File(nativeLibraryDir, libraryFile)
+        val bundled = File(applicationInfo.nativeLibraryDir, libraryFile)
         val corePath = when {
             manual.exists() -> manual.absolutePath
             bundled.exists() -> bundled.absolutePath
