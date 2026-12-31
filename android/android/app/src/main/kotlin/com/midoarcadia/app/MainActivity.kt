@@ -129,12 +129,12 @@ class MainActivity : FlutterActivity() {
         return map
     }
 
+    @Suppress("UNCHECKED_CAST")
     private fun coreStatuses(cores: List<*>, primaryAbi: String): List<Map<String, Any>> {
         val out = ArrayList<Map<String, Any>>()
         val bundledDir = File(installBase(), "cores")
         for (raw in cores) {
-            @Suppress("UNCHECKED_CAST")
-            val core = raw as? Map<String, *> ?: continue
+            val core = raw as? Map<*, *> ?: continue
             val id = core["id"]?.toString() ?: continue
             val lib = core["libraryFile"]?.toString()
             val archs = (core["architectures"] as? List<*>)?.map { it.toString() } ?: emptyList()

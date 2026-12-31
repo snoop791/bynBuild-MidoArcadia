@@ -270,7 +270,7 @@ class RetroPlayerActivity : Activity(), SurfaceHolder.Callback {
         )[keyCode]
         if (bit != null) { setBit(bit, true); return true }
         if (keyCode == KeyEvent.KEYCODE_ESCAPE) { togglePause(); return true }
-        return super.onKeyDown(keyCode, event)
+        return if (event != null) super.onKeyDown(keyCode, event) else false
     }
 
     private fun BTN_L2(): Int = 12
@@ -301,7 +301,7 @@ class RetroPlayerActivity : Activity(), SurfaceHolder.Callback {
             KeyEvent.KEYCODE_D to BTN_RIGHT
         )[keyCode]
         if (bit != null) { setBit(bit, false); return true }
-        return super.onKeyUp(keyCode, event)
+        return if (event != null) super.onKeyUp(keyCode, event) else false
     }
 
     override fun onGenericMotionEvent(event: MotionEvent?): Boolean {
@@ -316,7 +316,7 @@ class RetroPlayerActivity : Activity(), SurfaceHolder.Callback {
                 if (abs(rx) > 0.01f || abs(ry) > 0.01f) { nativeSetAnalog(2, scale(rx)); nativeSetAnalog(3, scale(ry)) }
             } catch (_: Throwable) { }
         }
-        return super.onGenericMotionEvent(event)
+        return if (event != null) super.onGenericMotionEvent(event) else false
     }
 
     override fun onDestroy() {

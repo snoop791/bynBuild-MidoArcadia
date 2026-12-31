@@ -38,6 +38,10 @@ jobs:
         run: flutter analyze --no-fatal-infos
       - name: Tests
         run: flutter test
+      - name: Android SDK (NDK + CMake in Flutter-Versionen)
+        uses: android-actions/setup-android@v4
+        with:
+          packages: 'ndk;27.0.12077973 cmake;3.22.1'
       - name: Debug APK
         run: flutter build apk --debug
       - name: Debug-Artefakt
