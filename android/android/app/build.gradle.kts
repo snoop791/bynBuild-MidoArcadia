@@ -37,7 +37,7 @@ android {
             }
         }
         ndk {
-            abiFilters("arm64-v8a")
+            abiFilters.add("arm64-v8a")
         }
         applicationId = "com.midoarcadia.app"
         minSdk = flutter.minSdkVersion
@@ -60,7 +60,7 @@ android {
     externalNativeBuild {
         cmake {
             path("src/main/cpp/CMakeLists.txt")
-            version("3.22.1")
+            version = "3.22.1"
         }
     }
 
